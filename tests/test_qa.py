@@ -92,7 +92,7 @@ class TestSummarizeQA:
         incomplete = SimpleNamespace(missing_ratio=0.1)  # Missing other fields
 
         with pytest.raises(TypeError, match="must be a dict, dataclass, or object"):
-            summarize_qa(incomplete)  # type: ignore[arg-type]
+            summarize_qa(incomplete)
 
     def test_qa_result_like_protocol(self) -> None:
         """Test QAResultLike protocol is runtime checkable."""

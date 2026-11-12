@@ -92,13 +92,13 @@ class TestSummarizeLabels:
     def test_summarize_labels_invalid_type_raises_type_error(self) -> None:
         """Test labels raises TypeError for non-integer values."""
         with pytest.raises(TypeError, match="must be integers"):
-            summarize_labels([0.5, 1.5])
+            summarize_labels([0.5, 1.5])  # ty: ignore[invalid-argument-type]  # wrong type is the input under test
 
         with pytest.raises(TypeError, match="must be integers"):
-            summarize_labels([1, "invalid", 0])
+            summarize_labels([1, "invalid", 0])  # ty: ignore[invalid-argument-type]  # wrong type is the input under test
 
         with pytest.raises(TypeError, match="must be integers"):
-            summarize_labels([None])
+            summarize_labels([None])  # ty: ignore[invalid-argument-type]  # wrong type is the input under test
 
     def test_summarize_labels_bool_raises_type_error(self) -> None:
         """Test labels raises TypeError for boolean values (despite being int subclass)."""

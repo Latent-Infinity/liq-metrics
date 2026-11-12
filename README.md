@@ -31,6 +31,7 @@ Convert QA results (dataclasses, SimpleNamespace, or dicts) to flat dictionaries
 from dataclasses import dataclass
 from liq.metrics import summarize_qa
 
+
 @dataclass
 class QAResult:
     missing_ratio: float
@@ -39,6 +40,7 @@ class QAResult:
     extreme_moves: int
     negative_volume: int
     non_monotonic_ts: int
+
 
 result = QAResult(
     missing_ratio=0.05,
@@ -102,7 +104,7 @@ panel = compute_metrics_panel(
     trade_returns_net=net_trades,
     trade_returns_gross=gross_trades,
     daily_returns=daily,
-    benchmark_daily_returns=spy_daily,          # alpha/beta attribution
+    benchmark_daily_returns=spy_daily,  # alpha/beta attribution
     inference=InferenceInputs(deflated_sharpe=dsr, pbo=pbo),  # from liq-validation
     cost_stress={"spy_qqq_stress_3x_v1": stressed_net},
 )
@@ -179,8 +181,8 @@ This package is fully typed and includes a `py.typed` marker for PEP 561 complia
 ```python
 from liq.metrics import QAResultLike
 
-def process_qa(result: QAResultLike) -> None:
-    ...
+
+def process_qa(result: QAResultLike) -> None: ...
 ```
 
 ## Dividend receivables

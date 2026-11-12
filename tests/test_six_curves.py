@@ -15,6 +15,7 @@ from __future__ import annotations
 
 from datetime import date
 from decimal import Decimal
+from typing import Any
 
 import pytest
 
@@ -26,8 +27,8 @@ DATES = (date(2026, 1, 31), date(2026, 2, 28), date(2026, 3, 31))
 ZERO_POLICY = TaxPolicy(rates=TaxRates.zero())
 
 
-def _inputs(**overrides) -> SixCurveInputs:
-    base = {
+def _inputs(**overrides: Any) -> SixCurveInputs:
+    base: dict[str, Any] = {
         "dates": DATES,
         "starting_capital": D("50000"),
         "baseline_returns": (D("0.01"), D("-0.02"), D("0.03")),
